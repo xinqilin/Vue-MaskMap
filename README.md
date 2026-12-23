@@ -28,7 +28,7 @@
 | [Leaflet](https://leafletjs.com) | 1.9.x | 互動式地圖 |
 | [ofetch](https://github.com/unjs/ofetch) | 1.x | HTTP 客戶端（取代 axios） |
 | [Vitest](https://vitest.dev) | 5.x | 單元測試（happy-dom） |
-| [pnpm](https://pnpm.io) | 12.x | 套件管理（`packageManager` 釘選，由 corepack 切換） |
+| [pnpm](https://pnpm.io) | 12.x | 套件管理（`packageManager` 釘選，由 pnpm 自動切換） |
 
 ## 畫面說明
 
@@ -75,7 +75,7 @@
 
 ## 開始使用
 
-需求：Node.js 22（22.12 以上）或 24。pnpm 版本由 corepack 依 `package.json` 的 `packageManager` 自動切換（第一次使用先執行 `corepack enable`）。
+需求：Node.js 26（LTS）；22（22.13 以上）或 24 也可使用。先安裝 pnpm（例如 `brew install pnpm`，Node 26 已不內建 corepack），pnpm 會依 `package.json` 的 `packageManager` 自動切換版本。
 
 ```bash
 # 安裝依賴
@@ -142,7 +142,7 @@ src/
 - `pnpm build`
 - `pnpm audit`
 
-2026-10 升級（pnpm 12、Pinia 4、Vitest 5）後上述檢查皆可通過，`pnpm audit` 為 0 筆。
+2026-12 升級（Vite 8.4、Pinia 4.1、Vitest 5.1）後上述檢查皆可通過，`pnpm audit` 為 0 筆。
 
 ## Roadmap
 
@@ -199,6 +199,7 @@ src/
 | cdn.rawgit.com 已關閉 | marker icons 本地化至 `/public/markers/` |
 | npm taobao SHA-1 hashes | 全新 pnpm-lock.yaml（官方 registry） |
 | 相依套件 audit 告警（vite、postcss、brace-expansion 等 24 筆） | 2026-10 升級至最新版並重新解析相依，`pnpm audit` 為 0 |
+| Vite dev server RCE（CVE-2026-140097，CRITICAL） | 2026-12 升級至 Vite 8.4.5（8.3.7 起修復），並一併更新 ws、minimatch、semver、postcss-selector-parser |
 
 ## 資料來源
 
